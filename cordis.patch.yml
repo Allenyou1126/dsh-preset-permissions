@@ -1,0 +1,7 @@
+# dsh-preset-permissions is meant to be mounted from an agent preset's `plugins`
+# list. This disabled Host row keeps the package installed and discoverable in
+# Plugins without changing the permission policy of any existing session.
+- insert:
+    - id: preset-permissions
+      name: dsh-preset-permissions
+      disabled: true

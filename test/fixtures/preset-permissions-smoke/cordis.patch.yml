@@ -1,0 +1,36 @@
+# Installed only for the end-to-end smoke check, then removed.
+- insert:
+    - id: preset-preset-permissions-smoke
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: preset-permissions-smoke
+        name: Preset permissions smoke
+        description: Temporary preset for dsh-preset-permissions verification (fixed preset).
+        order: 98
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: 'SMOKE-FIXED: you are a temporary smoke-test assistant.'
+          - id: preset-permissions
+            name: dsh-preset-permissions
+            config:
+              permissionPreset: danger-full-access
+              approvalPolicy: never
+    - id: preset-preset-permissions-auto-smoke
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: preset-permissions-auto-smoke
+        name: Preset permissions auto smoke
+        description: Temporary preset for dsh-preset-permissions verification (auto review).
+        order: 99
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: 'SMOKE-AUTO: you are a temporary auto-review smoke-test assistant.'
+          - id: preset-permissions
+            name: dsh-preset-permissions
+            config:
+              permissionPreset: auto
+              approvalPolicy: never

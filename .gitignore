@@ -1,0 +1,9 @@
+node_modules/
+*.log
+.tmp/
+.cache/
+.pnpm-home/
+.pnpm-store/
+*.tgz
+.DS_Store
+.env

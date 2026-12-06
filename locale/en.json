@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Preset permissions",
+    "description": "Set the initial approval policy and permission preset (including Auto review) for this Agent preset's sessions. Mount it inside the preset; keep the standalone Host component off."
+  }
+}
