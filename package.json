@@ -1,6 +1,6 @@
 {
   "name": "dsh-preset-permissions",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "DeepSeek Harness plugin: set an Agent preset's initial approval policy and permission preset, including Auto review, for the sessions it composes.",
