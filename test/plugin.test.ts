@@ -63,6 +63,7 @@ let sessionCounter = 0
 async function harness(): Promise<Harness> {
   const ctx = new Context()
   contexts.push(ctx)
+  await ctx.plugin(SessionDataService)
   await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SessionStore)
   await ctx.plugin(ApprovalService, { policy: 'ask' })
@@ -74,7 +75,6 @@ async function harness(): Promise<Harness> {
     get: (id: SessionId) => agents.get(id),
     turnBoundaryOf: (session: Session) => boundaries.get(session.id) ?? { openTurnStartSeq: null, lastTurn: 0 },
   } as never)
-  await ctx.plugin(SessionDataService)
   await ctx.plugin(PermissionPresetService)
 
   // The real AgentPresetRegistry re-emits this session event; mounting the

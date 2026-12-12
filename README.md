@@ -2,6 +2,8 @@
 
 为使用某个 Agent 预设创建的会话，指定**初始审批策略**和**权限预设**（含 Auto review）。本插件挂在 Agent 预设的 `plugins` 列表里，不是 Host 全局开关。
 
+兼容 DSH `^0.2.3-alpha.4 || ^0.3.0-rc.1`；开发和集成测试使用 `0.3.0-rc.1`。
+
 源码与问题反馈：<https://github.com/Allenyou1126/dsh-preset-permissions>
 
 ## 名称对照
@@ -39,7 +41,7 @@ pnpm run build
    - 如果插件包开关是关的，组件行可能没有可 toggle 的开关；这不影响 preset 使用。
 5. 继续下一节，把它挂到一个 Agent 预设里。
 
-> UI 文案按当前 0.2.3-alpha.4 的中英文界面写成；不同版本可能略有差异。
+> 不同版本的界面文案可能略有差异。
 
 ## 挂到 Agent 预设
 
@@ -128,7 +130,7 @@ my-preset/
 
 1. 在 **Agent 预设** 页把目标预设设为**新任务默认**，或新建任务时在 composer 的预设选择器里选它。
 2. 新建会话，在首轮开始前打开权限选择器，确认显示预期标签；也可以在会话里运行 `/permission` 查看当前值。
-3. 会话已经开始首轮后不能再换预设；要换请新建会话。
+3. 已记录预设且开始过首轮的会话不能再换预设。DSH `0.3.0-rc.1` 允许尚无预设记录的导入会话在 Web 续聊前选择预设；本插件不会因此重设已有轮次的权限。
 4. resume、subagent、fork、side conversation 不会重新应用本插件的默认值，保留各自已有的权限。
 
 ## Config
@@ -205,7 +207,7 @@ Auto review 是实验特性：
 | `auto` 但空白切换时集成未加载 | 空白切换期 | select 成功，只有 warning；权限选择器不会显示 Auto review。 |
 | 缺少 `permissionPresets` / `approval` / `agents` 服务 | 组件或 preset 激活期 | 组件显示**等待依赖 / Waiting for dependencies**；preset roster 给出缺服务诊断。 |
 | 在 Host 启用 `preset-permissions` 组件 | 组件激活期 | 组件报错，提示必须挂在 agent preset 的 plugins 列表；不会改动任何权限。 |
-| 在已开始首轮的会话切换预设 | select 期 | Host 拒绝；请新建会话。 |
+| 在已记录预设且已开始首轮的会话切换预设 | select 期 | Host 拒绝；请新建会话。 |
 
 注意：配置错误会让**整个 preset 不可用**，而不只是新会话失败；`auto` 的延迟校验是唯一例外。
 
